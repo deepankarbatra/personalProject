@@ -1,0 +1,437 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deepankar + Disha — Propose Day</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rose: #ef6f7c;
+      --rose-dark: #b43e53;
+      --cream: #fff6f2;
+      --ink: #2b1b1f;
+      --gold: #d9b26f;
+      --blush: #fde1e6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Montserrat", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1000px 600px at 10% 10%, #fff 0%, var(--cream) 40%, transparent 70%),
+        radial-gradient(900px 600px at 90% 0%, var(--blush) 0%, transparent 65%),
+        linear-gradient(180deg, #fff, var(--cream));
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .hero {
+      position: relative;
+      padding: 64px 20px 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(239, 111, 124, 0.12);
+      color: var(--rose-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(40px, 6vw, 72px);
+      line-height: 1.05;
+      margin: 18px 0 12px;
+    }
+    .names {
+      font-weight: 700;
+      color: var(--rose-dark);
+    }
+    .sub {
+      font-size: clamp(16px, 2.2vw, 20px);
+      line-height: 1.6;
+      max-width: 560px;
+    }
+    .vow {
+      margin-top: 24px;
+      padding: 18px 22px;
+      border-left: 3px solid var(--gold);
+      background: rgba(255, 246, 242, 0.85);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    .cta {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn {
+      background: var(--rose);
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      box-shadow: 0 10px 24px rgba(239, 111, 124, 0.35);
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(239, 111, 124, 0.45); }
+    .btn.secondary {
+      background: transparent;
+      border: 1px solid var(--rose);
+      color: var(--rose-dark);
+      box-shadow: none;
+    }
+    .ring {
+      width: min(360px, 85vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, transparent 55%, rgba(217, 178, 111, 0.25) 56%, rgba(217,178,111,0.8) 60%, rgba(217,178,111,0.2) 66%, transparent 70%),
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.1) 40%, transparent 60%);
+      border: 6px solid rgba(217, 178, 111, 0.6);
+      position: relative;
+      margin: 0 auto;
+      box-shadow: 0 20px 40px rgba(180, 62, 83, 0.2);
+      animation: float 6s ease-in-out infinite;
+    }
+    .ring::before {
+      content: "";
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 80px;
+      background: radial-gradient(circle at 30% 30%, #fff 0%, #ffe8f2 40%, #f5c7d1 70%, #e7a7ba 100%);
+      border-radius: 16px 16px 24px 24px;
+      box-shadow: 0 8px 18px rgba(180, 62, 83, 0.25);
+      clip-path: polygon(50% 0%, 78% 18%, 100% 50%, 78% 82%, 50% 100%, 22% 82%, 0 50%, 22% 18%);
+    }
+    .ring::after {
+      content: "Forever";
+      position: absolute;
+      bottom: 18%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: "Playfair Display", serif;
+      font-size: 22px;
+      color: var(--rose-dark);
+      letter-spacing: 1px;
+    }
+    .floating-hearts {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .heart {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: var(--rose);
+      transform: rotate(45deg);
+      opacity: 0.35;
+      animation: drift 9s linear infinite;
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: var(--rose);
+      border-radius: 50%;
+      top: -7px;
+      left: 0;
+    }
+    .heart::after {
+      left: -7px;
+      top: 0;
+    }
+    .timeline {
+      margin: 60px auto 10px;
+      max-width: 1000px;
+      padding: 0 20px 80px;
+    }
+    .timeline h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(28px, 4vw, 40px);
+      margin-bottom: 18px;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: 0 18px 45px rgba(43, 27, 31, 0.08);
+      border: 1px solid rgba(180, 62, 83, 0.1);
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-family: "Playfair Display", serif;
+    }
+    .footer {
+      text-align: center;
+      padding: 40px 20px 60px;
+      font-size: 14px;
+      color: #6b4a52;
+    }
+    .interactive {
+      max-width: 1000px;
+      margin: 20px auto 80px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .panel {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 18px 45px rgba(43, 27, 31, 0.08);
+      border: 1px solid rgba(180, 62, 83, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+    .panel h3 {
+      margin: 0 0 10px;
+      font-family: "Playfair Display", serif;
+    }
+    .note {
+      min-height: 90px;
+      font-size: 16px;
+      line-height: 1.6;
+      transition: opacity 200ms ease;
+    }
+    .note.hidden {
+      opacity: 0.15;
+      filter: blur(2px);
+    }
+    .pulse {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px dashed rgba(180, 62, 83, 0.4);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      margin-top: 12px;
+      background: rgba(253, 225, 230, 0.5);
+    }
+    .spark {
+      position: absolute;
+      right: -10px;
+      top: -10px;
+      width: 60px;
+      height: 60px;
+      background: radial-gradient(circle, rgba(239,111,124,0.35) 0%, transparent 70%);
+      animation: glow 4s ease-in-out infinite;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .chip {
+      border: 1px solid rgba(239, 111, 124, 0.5);
+      color: var(--rose-dark);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      background: rgba(253, 225, 230, 0.35);
+      transition: transform 160ms ease, background 160ms ease;
+    }
+    .chip:hover { transform: translateY(-1px); background: rgba(253, 225, 230, 0.7); }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+    @keyframes drift {
+      0% { transform: translateY(10vh) rotate(45deg); opacity: 0; }
+      20% { opacity: 0.35; }
+      100% { transform: translateY(-120vh) rotate(45deg); opacity: 0; }
+    }
+    @keyframes glow {
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      50% { opacity: 0.9; transform: scale(1.1); }
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .vow { text-align: left; }
+      .cta { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-hearts" aria-hidden="true">
+    <span class="heart" style="left: 6%; animation-delay: 0s;"></span>
+    <span class="heart" style="left: 20%; animation-delay: 2s; animation-duration: 10s;"></span>
+    <span class="heart" style="left: 35%; animation-delay: 4s; animation-duration: 12s;"></span>
+    <span class="heart" style="left: 55%; animation-delay: 1s; animation-duration: 11s;"></span>
+    <span class="heart" style="left: 70%; animation-delay: 3s; animation-duration: 9s;"></span>
+    <span class="heart" style="left: 85%; animation-delay: 5s; animation-duration: 13s;"></span>
+  </div>
+
+  <section class="hero">
+    <div>
+      <span class="badge">Propose Day • 7 February</span>
+      <h1>
+        <span class="names">Deepankar</span> & <span class="names">Disha</span>
+        <br />A Love Story That Chose Forever
+      </h1>
+      <p class="sub">
+        We first met in Townpark with our family around us. From that day, we kept
+        choosing each other, again and again. Today is a celebration of our love and
+        the forever we continue to build.
+      </p>
+      <div class="vow">
+        "Disha, from small fights to big fights, we still find our way back to love.
+        I choose you in every season, I choose you in every mood, and I choose you forever.
+        I love you."
+      </div>
+      <div class="cta">
+        <button class="btn" onclick="document.getElementById('memories').scrollIntoView({behavior:'smooth'})">
+          Our Story
+        </button>
+        <button class="btn secondary" onclick="document.getElementById('interactive').scrollIntoView({behavior:'smooth'})">
+          For You
+        </button>
+      </div>
+    </div>
+    <div>
+      <div class="ring" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="timeline" id="memories">
+    <h2>Every Chapter, More Us</h2>
+    <div class="steps">
+      <div class="card">
+        <h3>First Hello</h3>
+        <p>Townpark, with family all around, and our hearts said hello.</p>
+      </div>
+      <div class="card">
+        <h3>We Chose Each Other</h3>
+        <p>Not just once, but every day, in the small things and big moments.</p>
+      </div>
+      <div class="card">
+        <h3>Every Fight, More Love</h3>
+        <p>From tiny fights to big ones, we still come back to each other stronger.</p>
+      </div>
+      <div class="card">
+        <h3>Husband & Wife</h3>
+        <p>Now forever has our names on it, hand in hand, heart to heart.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="timeline" id="promise">
+    <h2>My Promise to You</h2>
+    <div class="steps">
+      <div class="card">
+        <h3>Softness</h3>
+        <p>I will always protect your peace and celebrate your light.</p>
+      </div>
+      <div class="card">
+        <h3>Partnership</h3>
+        <p>We will keep growing together, choosing each other in every season.</p>
+      </div>
+      <div class="card">
+        <h3>Joy</h3>
+        <p>We will fill our home with music, laughter, and the warmth of us.</p>
+      </div>
+      <div class="card">
+        <h3>Always</h3>
+        <p>My love for you is steady, endless, and beautifully certain.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="interactive" id="interactive">
+    <div class="panel">
+      <div class="spark" aria-hidden="true"></div>
+      <h3>Open My Love Letter</h3>
+      <p id="loveNote" class="note hidden">
+        Disha, I still remember Townpark and the feeling that you were the one.
+        Every day since then has been a new reason to love you deeper.
+      </p>
+      <button class="btn" id="revealBtn">Tap to Reveal</button>
+    </div>
+
+    <div class="panel">
+      <h3>Memory Touches</h3>
+      <p class="note" id="memoryText">Tap a memory to feel it again.</p>
+      <div class="chip-row">
+        <button class="chip" data-memory="Townpark, family, and the first spark.">Townpark</button>
+        <button class="chip" data-memory="We chose each other with full hearts.">We Chose</button>
+        <button class="chip" data-memory="Small fights, big fights, still us.">Fights</button>
+        <button class="chip" data-memory="Forever together, husband and wife.">Forever</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Love Pulse</h3>
+      <p class="note">Every tap is a little promise.</p>
+      <div class="pulse">
+        Love count: <strong id="loveCount">0</strong>
+      </div>
+      <button class="btn secondary" id="pulseBtn">Tap My Heart</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Made with love for Deepankar & Disha • Propose Day
+  </footer>
+
+  <script>
+    const loveNote = document.getElementById('loveNote');
+    const revealBtn = document.getElementById('revealBtn');
+    const memoryText = document.getElementById('memoryText');
+    const chips = document.querySelectorAll('.chip');
+    const pulseBtn = document.getElementById('pulseBtn');
+    const loveCount = document.getElementById('loveCount');
+
+    revealBtn.addEventListener('click', () => {
+      loveNote.classList.toggle('hidden');
+      revealBtn.textContent = loveNote.classList.contains('hidden') ? 'Tap to Reveal' : 'Keep It Close';
+    });
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        memoryText.textContent = chip.getAttribute('data-memory');
+      });
+    });
+
+    let count = 0;
+    pulseBtn.addEventListener('click', () => {
+      count += 1;
+      loveCount.textContent = String(count);
+      pulseBtn.textContent = count === 1 ? 'Tap Again' : 'Tap More';
+    });
+  </script>
+</body>
+</html>
